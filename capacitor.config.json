@@ -1,0 +1,9 @@
+{
+  "appId": "in.abv.resultgenerator",
+  "appName": "ABV Result Generator",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}

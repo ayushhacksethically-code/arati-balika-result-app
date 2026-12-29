@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ARATI BALIKA VIDYALAYA — Result Card Generator (Nursery to Class 12)</title>
+  <style>
+    :root {
+      --navy: #1e3a8a;
+      --red: #e60000;
+      --blue-soft: #dbeafe;
+      --hdr-bg: #eff6ff;
+      --sec-bg: #2563eb;
+      --border: #334155;
+      --ui-bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--ui-bg);
+      color: #0f172a;
+      padding: 12px 10px 88px;
+      line-height: 1.4;
+    }
+
+    .app-wrap { max-width: 960px; margin: 0 auto; }
+
+    /* ============================================================ */
+    /* MOBILE-FIRST GENERATOR FORM                                  */
+    /* ============================================================ */
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid #cbd5e1;
+      border-top: 5px solid var(--red);
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .panel-head {
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+    .panel-head h1 {
+      font-size: 1.15rem;
+      color: var(--red);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .panel-head p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .sub-heading {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin: 14px 0 8px;
+      padding-left: 8px;
+      border-left: 3.5px solid var(--sec-bg);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .span-full { grid-column: 1 / -1; }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 16px; /* Prevents mobile auto-zoom */
+      font-family: inherit;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--sec-bg);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    /* Subject Entry Cards (Touch-Friendly for Mobile!) */
+    .subj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .subj-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .subj-top {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .subj-top input {
+      flex: 1;
+      min-height: 40px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #fff;
+    }
+    .btn-del {
+      min-width: 40px;
+      height: 40px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      border-radius: 7px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .subj-terms {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .term-box label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #475569;
+      text-align: center;
+      margin-bottom: 3px;
+    }
+    .term-box input {
+      width: 100%;
+      min-height: 42px;
+      text-align: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 16px;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    .add-subj-btn {
+      width: 100%;
+      margin-top: 10px;
+      min-height: 44px;
+      background: #eff6ff;
+      color: var(--navy);
+      border: 1.5px dashed #60a5fa;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Sticky Mobile Action Bar */
+    .action-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      z-index: 50;
+      backdrop-filter: blur(6px);
+    }
+    .action-bar button {
+      flex: 1;
+      max-width: 210px;
+      min-height: 44px;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-print { background: var(--red); color: #fff; }
+    .btn-sample { background: var(--navy); color: #fff; }
+    .btn-reset { background: #e2e8f0; color: #0f172a; flex: 0.65; }
+
+    .preview-label {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 12px 0 8px;
+    }
+
+    /* Horizontal scroll wrapper on small phones so A4 table stays clean */
+    .sheet-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+    }
+
+    /* ============================================================ */
+    /* PRINTABLE A4 REPORT CARD (RED HEADER + NAVY FRAME)           */
+    /* ============================================================ */
+    .report-sheet {
+      width: 794px; /* Fixed A4 preview width so layout never breaks */
+      margin: 0 auto;
+      background: #ffffff;
+      border: 3px solid var(--navy);
+      padding: 18px 22px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
+    }
+
+    .rc-header {
+      text-align: center;
+      border-bottom: 2.5px solid var(--navy);
+      padding-bottom: 9px;
+      margin-bottom: 11px;
+    }
+    .rc-school {
+      font-size: 1.72rem;
+      font-weight: 900;
+      color: var(--red);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .rc-address {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--red);
+      margin-top: 3px;
+    }
+    .rc-code {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--red);
+      margin-top: 3px;
+    }
+
+    .rc-title-bar {
+      background: var(--blue-soft);
+      border: 1px solid #60a5fa;
+      color: var(--navy);
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.05em;
+      padding: 5px 10px;
+      text-transform: uppercase;
+      margin-bottom: 11px;
+    }
+
+    .rc-info {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 6px 24px;
+      margin-bottom: 12px;
+      font-size: 0.89rem;
+    }
+    .rc-info-row {
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+      border-bottom: 1px dotted #64748b;
+      padding-bottom: 2px;
+    }
+    .rc-info-row strong { color: #0f172a; white-space: nowrap; }
+    .rc-info-row span { flex: 1; color: #0f172a; font-weight: 600; padding-left: 2px; }
+
+    .sec-bar {
+      background: var(--sec-bg);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      margin-top: 9px;
+    }
+
+    .rc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+    .rc-table th, .rc-table td {
+      border: 1px solid var(--border);
+      padding: 5px 4px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .rc-table th {
+      background: var(--hdr-bg);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .rc-table td.subj {
+      text-align: left;
+      font-weight: 700;
+      padding-left: 9px;
+      color: #0f172a;
+    }
+    .rc-table tr.total-row td {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .grade-cell { font-weight: 800; color: var(--navy); }
+
+    .sum-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    .sum-card { border: 1px solid var(--border); text-align: center; }
+    .sum-card .s-lbl {
+      background: var(--hdr-bg);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      padding: 3px 4px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .sum-card .s-val {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      padding: 5px 4px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .remarks {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      min-height: 54px;
+      margin-top: 9px;
+      font-size: 0.87rem;
+    }
+    .remarks strong { color: var(--navy); }
+    .remarks-text { margin-top: 3px; color: #0f172a; }
+
+    .sigs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 34px;
+      text-align: center;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .sig { border-top: 1.5px solid var(--border); padding-top: 5px; }
+
+    .rc-footer {
+      margin-top: 10px;
+      font-size: 0.77rem;
+      color: #475569;
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .panel, .action-bar, .preview-label { display: none !important; }
+      .sheet-scroll { overflow: visible; padding: 0; }
+      .report-sheet {
+        width: 100%;
+        box-shadow: none;
+        padding: 12px 16px 16px;
+      }
+      .rc-school, .rc-address, .rc-code { color: #e60000 !important; }
+      @page { size: A4 portrait; margin: 8mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <!-- MOBILE-FRIENDLY GENERATOR FORM -->
+    <section class="panel">
+      <div class="panel-head">
+        <h1>ARATI BALIKA VIDYALAYA — Result Generator</h1>
+        <p>Nursery to Class 12 &bull; Choose class, enter marks, preview below &amp; tap <strong>Print / PDF</strong></p>
+      </div>
+
+      <div class="sub-heading">1. Class &amp; Student Details</div>
+      <div class="form-grid">
+        <div class="field span-full">
+          <label for="fClassPreset">Select Class (Auto-loads Subjects)</label>
+          <select id="fClassPreset" onchange="applyClassPreset()">
+            <option value="Nursery">Nursery</option>
+            <option value="LKG">LKG</option>
+            <option value="UKG">UKG</option>
+            <option value="Pre-Primary" selected>Pre-Primary (PP)</option>
+            <option value="Class 1">Class 1</option>
+            <option value="Class 2">Class 2</option>
+            <option value="Class 3">Class 3</option>
+            <option value="Class 4">Class 4</option>
+            <option value="Class 5">Class 5</option>
+            <option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 10">Class 10</option>
+            <option value="Class 11 (Science)">Class 11 — Science</option>
+            <option value="Class 11 (Arts)">Class 11 — Arts</option>
+            <option value="Class 11 (Commerce)">Class 11 — Commerce</option>
+            <option value="Class 12 (Science)">Class 12 — Science</option>
+            <option value="Class 12 (Arts)">Class 12 — Arts</option>
+            <option value="Class 12 (Commerce)">Class 12 — Commerce</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fSession">Academic Session</label>
+          <input id="fSession" type="text" value="2026–2027" oninput="renderCard()" />
+        </div>
+        <div class="field">
+          <label for="fSection">Section</label>
+          <input id="fSection" type="text" value="A" placeholder="A / B" oninput="renderCard()" />
+        </div>
+        <div class="field span-full">
+          <label for="fName">Student's Name</label>
+          <input id="fName" type="text" placeholder="Enter student name" oninput="renderCard()" />
+        </div>
+        <div class="field">
+          <label for="fRoll">Roll Number</label>
+          <input id="fRoll" type="text" inputmode="numeric" placeholder="e.g. 05" oninput="renderCard()" />
+        </div>
+        <div class="field">
+          <label for="fDob">Date of Birth</label>
+          <input id="fDob" type="text" placeholder="DD-MM-YYYY" oninput="renderCard()" />
+        </div>
+        <div class="field">
+          <label for="fFather">Father's Name</label>
+          <input id="fFather" type="text" placeholder="Enter father's name" oninput="renderCard()" />
+        </div>
+        <div class="field">
+          <label for="fMother">Mother's Name</label>
+          <input id="fMother" type="text" placeholder="Enter mother's name" oninput="renderCard()" />
+        </div>
+        <div class="field">
+          <label for="fMax">Max Marks Per Term</label>
+          <input id="fMax" type="number" inputmode="numeric" min="1" value="50" oninput="renderCard()" />
+        </div>
+        <div class="field">
+          <label for="fResult">Result / Status</label>
+          <input id="fResult" type="text" value="Promoted" oninput="renderCard()" />
+        </div>
+      </div>
+
+      <div class="sub-heading">2. Subjects &amp; Term-Wise Marks (Edit, Add or Delete)</div>
+      <div class="subj-list" id="subjList"></div>
+      <button type="button" class="add-subj-btn" onclick="addSubject()">+ Add Another Subject</button>
+
+      <div class="sub-heading">3. Remarks &amp; Dates</div>
+      <div class="form-grid">
+        <div class="field span-full">
+          <label for="fRemarks">Class Teacher's Remarks</label>
+          <input id="fRemarks" type="text" placeholder="e.g. Good progress and regular attendance." oninput="renderCard()" />
+        </div>
+        <div class="field">
+          <label for="fIssue">Date of Issue</label>
+          <input id="fIssue" type="text" placeholder="DD-MM-YYYY" oninput="renderCard()" />
+        </div>
+        <div class="field">
+          <label for="fNext">Next Session Begins On</label>
+          <input id="fNext" type="text" placeholder="DD-MM-YYYY" oninput="renderCard()" />
+        </div>
+      </div>
+    </section>
+
+    <div class="preview-label">A4 Report Card Preview (Scroll sideways on phone to inspect &bull; Prints cleanly on 1 A4 page)</div>
+
+    <!-- REPORT CARD PREVIEW -->
+    <div class="sheet-scroll">
+      <article class="report-sheet" id="reportCard">
+        <header class="rc-header">
+          <div class="rc-school">ARATI BALIKA VIDYALAYA</div>
+          <div class="rc-address">H.No 32, BL.NO.-17, Manikpur, Kankinara, P.S.-Bhatpara, PIN - 743126, North 24 Parganas, West Bengal</div>
+          <div class="rc-code">School Code: 19113201101 &nbsp;|&nbsp; Academic Session: <span id="oSession">2026–2027</span></div>
+        </header>
+
+        <div class="rc-title-bar" id="oReportTitle">PRE-PRIMARY PROGRESS REPORT CARD</div>
+
+        <div class="rc-info">
+          <div class="rc-info-row"><strong>Student's Name :</strong><span id="oName"></span></div>
+          <div class="rc-info-row"><strong>Class / Section :</strong><span id="oClass">Pre-Primary / A</span></div>
+          <div class="rc-info-row"><strong>Father's Name :</strong><span id="oFather"></span></div>
+          <div class="rc-info-row"><strong>Roll Number :</strong><span id="oRoll"></span></div>
+          <div class="rc-info-row"><strong>Mother's Name :</strong><span id="oMother"></span></div>
+          <div class="rc-info-row"><strong>Date of Birth :</strong><span id="oDob"></span></div>
+        </div>
+
+        <div class="sec-bar">A. Academic Performance (Term-Wise Evaluation)</div>
+        <table class="rc-table">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width:24%;">Subject</th>
+              <th colspan="2">First Term</th>
+              <th colspan="2">Second Term</th>
+              <th colspan="2">Third Term</th>
+              <th colspan="2">Final / Annual</th>
+              <th rowspan="2" style="width:8%;">Grade</th>
+            </tr>
+            <tr>
+              <th>Max</th><th>Obt.</th>
+              <th>Max</th><th>Obt.</th>
+              <th>Max</th><th>Obt.</th>
+              <th>Max</th><th>Obt.</th>
+            </tr>
+          </thead>
+          <tbody id="rcBody"></tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td class="subj">Grand Total</td>
+              <td id="oT1Max">200</td><td id="oT1Obt"></td>
+              <td id="oT2Max">200</td><td id="oT2Obt"></td>
+              <td id="oT3Max">200</td><td id="oT3Obt"></td>
+              <td id="oAllMax">600</td><td id="oAllObt"></td>
+              <td id="oAllGrade" class="grade-cell"></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="sum-grid">
+          <div class="sum-card"><div class="s-lbl">Grand Total</div><div class="s-val" id="sTotal">— / 600</div></div>
+          <div class="sum-card"><div class="s-lbl">Percentage (%)</div><div class="s-val" id="sPct">— %</div></div>
+          <div class="sum-card"><div class="s-lbl">Overall Grade</div><div class="s-val" id="sGrade">—</div></div>
+          <div class="sum-card"><div class="s-lbl">Result / Status</div><div class="s-val" id="sResult">Promoted</div></div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="sec-bar">B. Co-Scholastic &amp; Personal Traits</div>
+            <table class="rc-table">
+              <thead>
+                <tr><th style="text-align:left;padding-left:8px;">Area</th><th>T-1</th><th>T-2</th><th>T-3</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="subj">Cleanliness &amp; Neatness</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                <tr><td class="subj">Discipline &amp; Manners</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                <tr><td class="subj">Oral / Co-Curricular Activity</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                <tr><td class="subj">Participation in Class</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                <tr><td class="subj">Attendance (Present / Total)</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sec-bar">C. Grading Scale</div>
+            <table class="rc-table">
+              <thead>
+                <tr><th>Marks Range</th><th>Grade</th><th>Remark</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>91% – 100%</td><td class="grade-cell">A+</td><td>Outstanding</td></tr>
+                <tr><td>81% – 90%</td><td class="grade-cell">A</td><td>Excellent</td></tr>
+                <tr><td>71% – 80%</td><td class="grade-cell">B+</td><td>Very Good</td></tr>
+                <tr><td>61% – 70%</td><td class="grade-cell">B</td><td>Good</td></tr>
+                <tr><td>41% – 60%</td><td class="grade-cell">C</td><td>Satisfactory</td></tr>
+                <tr><td>40% &amp; Below</td><td class="grade-cell">D</td><td>Needs Care</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="remarks">
+          <strong>Class Teacher's Remarks:</strong>
+          <div class="remarks-text" id="oRemarks"></div>
+        </div>
+
+        <div class="sigs">
+          <div class="sig">Class Teacher's Signature</div>
+          <div class="sig">Parent / Guardian's Signature</div>
+          <div class="sig">Headmistress / Principal's Sign.</div>
+        </div>
+
+        <div class="rc-footer">
+          Date of Issue: <span id="oIssue">_____________________</span> &nbsp;&nbsp;|&nbsp;&nbsp;
+          Next Session Begins On: <span id="oNext">_____________________</span>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- STICKY BOTTOM MOBILE BUTTONS -->
+  <div class="action-bar">
+    <button class="btn-reset" onclick="resetForm()">Clear</button>
+    <button class="btn-sample" onclick="loadSample()">Sample</button>
+    <button class="btn-print" onclick="printReport()">Print / Save PDF</button>
+  </div>
+
+  <script>
+    const PRESETS = {
+      "Nursery": ["English", "Hindi", "Mathematics (Math)", "Drawing"],
+      "LKG": ["English", "Hindi", "Mathematics (Math)", "Drawing"],
+      "UKG": ["English", "Hindi", "Mathematics (Math)", "Drawing"],
+      "Pre-Primary": ["English", "Hindi", "Mathematics (Math)", "Drawing"],
+      "Class 1": ["English", "Hindi", "Mathematics", "EVS", "Drawing"],
+      "Class 2": ["English", "Hindi", "Mathematics", "EVS", "Drawing"],
+      "Class 3": ["English", "Hindi", "Mathematics", "EVS", "Drawing"],
+      "Class 4": ["English", "Hindi", "Mathematics", "EVS", "Drawing"],
+      "Class 5": ["English", "Hindi", "Mathematics", "EVS", "Drawing"],
+      "Class 6": ["English", "Hindi / Bengali", "Mathematics", "Science", "Social Science", "Computer"],
+      "Class 7": ["English", "Hindi / Bengali", "Mathematics", "Science", "Social Science", "Computer"],
+      "Class 8": ["English", "Hindi / Bengali", "Mathematics", "Science", "Social Science", "Computer"],
+      "Class 9": ["English", "Hindi / Bengali", "Mathematics", "Physical Science", "Life Science", "History", "Geography"],
+      "Class 10": ["English", "Hindi / Bengali", "Mathematics", "Physical Science", "Life Science", "History", "Geography"],
+      "Class 11 (Science)": ["English", "Bengali / Hindi", "Physics", "Chemistry", "Mathematics", "Biology"],
+      "Class 11 (Arts)": ["English", "Bengali / Hindi", "History", "Geography", "Political Science", "Education"],
+      "Class 11 (Commerce)": ["English", "Bengali / Hindi", "Accountancy", "Business Studies", "Economics", "Commercial Law"],
+      "Class 12 (Science)": ["English", "Bengali / Hindi", "Physics", "Chemistry", "Mathematics", "Biology"],
+      "Class 12 (Arts)": ["English", "Bengali / Hindi", "History", "Geography", "Political Science", "Education"],
+      "Class 12 (Commerce)": ["English", "Bengali / Hindi", "Accountancy", "Business Studies", "Economics", "Commercial Law"]
+    };
+
+    let subjects = [];
+
+    function gradeFor(pct) {
+      if (isNaN(pct)) return "";
+      if (pct >= 91) return "A+";
+      if (pct >= 81) return "A";
+      if (pct >= 71) return "B+";
+      if (pct >= 61) return "B";
+      if (pct >= 41) return "C";
+      return "D";
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function applyClassPreset() {
+      const cls = document.getElementById("fClassPreset").value;
+      const list = PRESETS[cls] || PRESETS["Pre-Primary"];
+      subjects = list.map(name => ({ name, t1: "", t2: "", t3: "" }));
+      const highClass = cls.startsWith("Class 9") || cls.startsWith("Class 10") || cls.startsWith("Class 11") || cls.startsWith("Class 12");
+      document.getElementById("fMax").value = highClass ? "100" : "50";
+      renderSubjectInputs();
+      renderCard();
+    }
+
+    function renderSubjectInputs() {
+      const wrap = document.getElementById("subjList");
+      wrap.innerHTML = "";
+      subjects.forEach((s, i) => {
+        const div = document.createElement("div");
+        div.className = "subj-item";
+        div.innerHTML = `
+          <div class="subj-top">
+            <input type="text" value="${escapeHtml(s.name)}" placeholder="Subject name"
+              oninput="subjects[${i}].name = this.value; renderCard();" />
+            <button type="button" class="btn-del" title="Remove subject" onclick="removeSubject(${i})">&times;</button>
+          </div>
+          <div class="subj-terms">
+            <div class="term-box">
+              <label>1st Term</label>
+              <input type="number" inputmode="decimal" min="0" value="${escapeHtml(s.t1)}" placeholder="—"
+                oninput="subjects[${i}].t1 = this.value; renderCard();" />
+            </div>
+            <div class="term-box">
+              <label>2nd Term</label>
+              <input type="number" inputmode="decimal" min="0" value="${escapeHtml(s.t2)}" placeholder="—"
+                oninput="subjects[${i}].t2 = this.value; renderCard();" />
+            </div>
+            <div class="term-box">
+              <label>3rd Term</label>
+              <input type="number" inputmode="decimal" min="0" value="${escapeHtml(s.t3)}" placeholder="—"
+                oninput="subjects[${i}].t3 = this.value; renderCard();" />
+            </div>
+          </div>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    function addSubject() {
+      subjects.push({ name: "New Subject", t1: "", t2: "", t3: "" });
+      renderSubjectInputs();
+      renderCard();
+    }
+
+    function removeSubject(idx) {
+      if (subjects.length <= 1) return;
+      subjects.splice(idx, 1);
+      renderSubjectInputs();
+      renderCard();
+    }
+
+    function numVal(v) {
+      const s = String(v || "").trim();
+      if (s === "") return null;
+      const n = parseFloat(s);
+      return isNaN(n) ? null : n;
+    }
+
+    function renderCard() {
+      const cls = document.getElementById("fClassPreset").value;
+      const sec = document.getElementById("fSection").value.trim();
+      const maxPerTerm = Math.max(1, parseFloat(document.getElementById("fMax").value) || 50);
+
+      document.getElementById("oSession").textContent = document.getElementById("fSession").value || "2026–2027";
+      document.getElementById("oReportTitle").textContent = `${cls.toUpperCase()} PROGRESS REPORT CARD`;
+      document.getElementById("oClass").textContent = sec ? `${cls} / ${sec}` : cls;
+      document.getElementById("oName").textContent = document.getElementById("fName").value;
+      document.getElementById("oRoll").textContent = document.getElementById("fRoll").value;
+      document.getElementById("oFather").textContent = document.getElementById("fFather").value;
+      document.getElementById("oMother").textContent = document.getElementById("fMother").value;
+      document.getElementById("oDob").textContent = document.getElementById("fDob").value;
+      document.getElementById("oRemarks").textContent = document.getElementById("fRemarks").value;
+      document.getElementById("sResult").textContent = document.getElementById("fResult").value || "Promoted";
+      document.getElementById("oIssue").textContent = document.getElementById("fIssue").value || "_____________________";
+      document.getElementById("oNext").textContent = document.getElementById("fNext").value || "_____________________";
+
+      const tbody = document.getElementById("rcBody");
+      tbody.innerHTML = "";
+
+      let t1 = 0, t1Has = false, t2 = 0, t2Has = false, t3 = 0, t3Has = false;
+      let allObt = 0, allHas = false;
+      const termMax = maxPerTerm * subjects.length;
+      const allMax = termMax * 3;
+
+      subjects.forEach(s => {
+        const v1 = numVal(s.t1), v2 = numVal(s.t2), v3 = numVal(s.t3);
+        if (v1 !== null) { t1 += v1; t1Has = true; }
+        if (v2 !== null) { t2 += v2; t2Has = true; }
+        if (v3 !== null) { t3 += v3; t3Has = true; }
+
+        const hasAny = (v1 !== null || v2 !== null || v3 !== null);
+        const rMax = maxPerTerm * 3;
+        const rObt = (v1 || 0) + (v2 || 0) + (v3 || 0);
+        const rGrade = hasAny ? gradeFor((rObt / rMax) * 100) : "";
+        if (hasAny) { allObt += rObt; allHas = true; }
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="subj">${escapeHtml(s.name)}</td>
+          <td>${maxPerTerm}</td><td>${v1 !== null ? v1 : ""}</td>
+          <td>${maxPerTerm}</td><td>${v2 !== null ? v2 : ""}</td>
+          <td>${maxPerTerm}</td><td>${v3 !== null ? v3 : ""}</td>
+          <td>${rMax}</td><td>${hasAny ? rObt : ""}</td>
+          <td class="grade-cell">${rGrade}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("oT1Max").textContent = termMax;
+      document.getElementById("oT2Max").textContent = termMax;
+      document.getElementById("oT3Max").textContent = termMax;
+      document.getElementById("oAllMax").textContent = allMax;
+      document.getElementById("oT1Obt").textContent = t1Has ? t1 : "";
+      document.getElementById("oT2Obt").textContent = t2Has ? t2 : "";
+      document.getElementById("oT3Obt").textContent = t3Has ? t3 : "";
+      document.getElementById("oAllObt").textContent = allHas ? allObt : "";
+
+      if (allHas) {
+        const pct = (allObt / allMax) * 100;
+        const gr = gradeFor(pct);
+        document.getElementById("oAllGrade").textContent = gr;
+        document.getElementById("sTotal").textContent = `${allObt} / ${allMax}`;
+        document.getElementById("sPct").textContent = `${pct.toFixed(1)}%`;
+        document.getElementById("sGrade").textContent = gr;
+      } else {
+        document.getElementById("oAllGrade").textContent = "";
+        document.getElementById("sTotal").textContent = `— / ${allMax}`;
+        document.getElementById("sPct").textContent = "— %";
+        document.getElementById("sGrade").textContent = "—";
+      }
+    }
+
+    function loadSample() {
+      const max = Math.max(1, parseFloat(document.getElementById("fMax").value) || 50);
+      document.getElementById("fName").value = "Ananya Roy";
+      document.getElementById("fRoll").value = "04";
+      document.getElementById("fFather").value = "Subhash Roy";
+      document.getElementById("fMother").value = "Mita Roy";
+      document.getElementById("fDob").value = "14-05-2016";
+      document.getElementById("fRemarks").value = "Very sincere, neat, and enthusiastic learner. Keep it up!";
+      document.getElementById("fIssue").value = "29-12-2026";
+      document.getElementById("fNext").value = "04-01-2027";
+      subjects.forEach((s, i) => {
+        s.t1 = String(Math.round(max * (0.80 + (i % 3) * 0.05)));
+        s.t2 = String(Math.round(max * (0.84 + (i % 3) * 0.04)));
+        s.t3 = String(Math.round(max * (0.88 + (i % 2) * 0.06)));
+      });
+      renderSubjectInputs();
+      renderCard();
+    }
+
+    function resetForm() {
+      ["fName", "fRoll", "fDob", "fFather", "fMother", "fRemarks", "fIssue", "fNext"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("fResult").value = "Promoted";
+      subjects.forEach(s => { s.t1 = ""; s.t2 = ""; s.t3 = ""; });
+      renderSubjectInputs();
+      renderCard();
+    }
+
+    function printReport() {
+      if (window.AndroidPrint && typeof window.AndroidPrint.printPage === "function") {
+        window.AndroidPrint.printPage();
+      } else {
+        window.print();
+      }
+    }
+
+    // Boot with Pre-Primary preset
+    applyClassPreset();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "arati-balika-result-generator",
+  "version": "1.0.0",
+  "description": "Mobile-friendly Result Card Generator (Nursery to Class 12) for ARATI BALIKA VIDYALAYA",
+  "private": true,
+  "scripts": {
+    "build": "echo Static web assets in www/",
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
